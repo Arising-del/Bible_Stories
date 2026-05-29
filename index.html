@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Stories for Kids</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── View 1: Profile Select ─────────────────────── -->
+  <div class="view" id="profile-select-view">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">📖</div>
+        <h1>Bible Stories</h1>
+        <p class="auth-sub">Who's learning today?</p>
+        <div id="profile-list" class="profile-list"></div>
+        <button class="btn-secondary" onclick="showView('create-profile')">＋ Add New Learner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── View 2: Create Profile ─────────────────────── -->
+  <div class="view" id="create-profile-view">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">🌟</div>
+        <h1>Create Profile</h1>
+        <p class="auth-sub">Tell us your name and pick an avatar!</p>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="profile-name" placeholder="Enter your name..." maxlength="20"
+            onkeydown="if(event.key==='Enter') createProfile()" />
+        </div>
+        <div class="form-group">
+          <label>Pick your avatar &nbsp;<span id="selected-avatar" class="selected-avatar-display">🌟</span></label>
+          <div id="avatar-grid" class="avatar-grid"></div>
+        </div>
+        <button class="btn-primary" onclick="createProfile()">Start Learning! 🚀</button>
+        <button class="btn-link" onclick="goBackToProfiles()">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── View 3: Home ────────────────────────────────── -->
+  <div class="view" id="home-view">
+    <header>
+      <div class="header-top">
+        <div class="user-chip">
+          <span id="user-avatar-display">🌟</span>
+          <span id="user-name-display">Name</span>
+        </div>
+        <div class="header-actions">
+          <span class="points-badge" id="points-display">⭐ 0 pts</span>
+          <button class="icon-btn" title="My Progress" onclick="showProgressView()">📊</button>
+          <button class="icon-btn" title="Switch User"  onclick="switchUser()">👤</button>
+        </div>
+      </div>
+      <h1>📖 Bible Stories</h1>
+      <p>Explore amazing stories from God's Word!</p>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <span id="progress-text" class="progress-label">0/15 stories</span>
+      </div>
+    </header>
+
+    <div class="home-inner">
+      <div class="controls">
+        <input type="text" id="search" class="search-box" placeholder="🔍  Search stories..." />
+        <button class="filter-btn active" data-cat="All"           onclick="filterStories('All')">All</button>
+        <button class="filter-btn"        data-cat="Old Testament" onclick="filterStories('Old Testament')">Old Testament</button>
+        <button class="filter-btn"        data-cat="New Testament" onclick="filterStories('New Testament')">New Testament</button>
+      </div>
+      <div class="grid" id="story-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── View 4: Story ───────────────────────────────── -->
+  <div class="view" id="story-view">
+    <div class="story-nav">
+      <button class="back-btn" onclick="goHome()">← Back to Stories</button>
+    </div>
+    <div class="story-card" id="story-content"></div>
+  </div>
+
+  <!-- ── View 5: Progress ────────────────────────────── -->
+  <div class="view" id="progress-view">
+    <div class="story-nav">
+      <button class="back-btn" onclick="goHome()">← Back to Stories</button>
+    </div>
+    <div id="progress-content"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
